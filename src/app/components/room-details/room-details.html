@@ -1,0 +1,57 @@
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-warning">
+        <h4 class="mb-0">
+            Room Details
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Room Number:</strong>
+            {{ room.roomNumber }}
+        </p>
+
+        <p>
+            <strong>Room Type:</strong>
+            {{ room.roomType }}
+        </p>
+
+        <p>
+            <strong>Price Per Night:</strong>
+            ₹{{ room.pricePerNight }}
+        </p>
+
+        <p>
+            <strong>Capacity:</strong>
+            {{ room.capacity }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+
+            <span class="badge" [class.bg-success]="room.status === 'AVAILABLE'"
+                [class.bg-danger]="room.status === 'BOOKED'">
+
+                {{ room.status }}
+
+            </span>
+
+        </p>
+
+        <button class="btn btn-warning" (click)="selectRoom()">
+
+            Select Room
+
+        </button>
+
+        <button class="btn btn-dark ms-2" (click)="sendSelectedRooms()">
+
+            Book Selected Rooms
+
+        </button>
+
+    </div>
+
+</div>

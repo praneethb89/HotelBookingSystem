@@ -1,1 +1,464 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* ---------- Global Theme ---------- */
+
+:root {
+    --bg-primary: #0b1120;
+    --bg-secondary: #111827;
+    --surface: rgba(30, 41, 59, 0.72);
+    --surface-light: rgba(51, 65, 85, 0.55);
+
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --secondary: #2dd4bf;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --border: rgba(148, 163, 184, 0.16);
+
+    --success: #34d399;
+    --danger: #fb7185;
+
+    --glass-blur: blur(18px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    color: var(--text-primary);
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: linear-gradient(135deg,
+            #07111f,
+            #0d1b2a,
+            #123047,
+            #123d4a,
+            #16213e,
+            #07111f);
+
+    background-size: 400% 400%;
+
+    animation: gradientMovement 18s ease infinite;
+
+    background-attachment: fixed;
+}
+
+@keyframes gradientMovement {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* ---------- Main Page ---------- */
+
+.container {
+    position: relative;
+}
+
+
+/* ---------- Acrylic Glass ---------- */
+
+.card,
+.table-responsive {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+/* ---------- Cards ---------- */
+
+.card {
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.card-header {
+    background:
+        linear-gradient(135deg,
+            rgba(56, 189, 248, 0.16),
+            rgba(45, 212, 191, 0.08)) !important;
+
+    color: var(--text-primary) !important;
+
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+}
+
+.card-body {
+    background: transparent;
+    padding: 1.5rem;
+}
+
+
+/* ---------- Headings ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+h2,
+h3 {
+    letter-spacing: -0.5px;
+}
+
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+    background: rgba(8, 15, 30, 0.7) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.navbar-brand {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+}
+
+.navbar-brand::first-letter {
+    color: var(--primary);
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+
+    border-radius: 8px;
+
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-primary) !important;
+
+    background: rgba(56, 189, 248, 0.1);
+
+    transform: translateY(-1px);
+}
+
+
+/* ---------- Tables ---------- */
+
+.table {
+    margin-bottom: 0;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+
+    --bs-table-striped-bg:
+        rgba(255, 255, 255, 0.025);
+
+    --bs-table-striped-color:
+        var(--text-primary);
+
+    --bs-table-hover-bg:
+        rgba(56, 189, 248, 0.08);
+
+    --bs-table-hover-color:
+        var(--text-primary);
+
+    border-color: var(--border);
+}
+
+.table thead th {
+    background:
+        linear-gradient(90deg,
+            rgba(56, 189, 248, 0.16),
+            rgba(45, 212, 191, 0.08)) !important;
+
+    color: #e0f2fe !important;
+
+    border-color: var(--border);
+
+    padding: 1rem;
+}
+
+.table td {
+    border-color: var(--border);
+
+    padding: 0.9rem;
+
+    vertical-align: middle;
+}
+
+
+/* ---------- Inputs ---------- */
+
+.form-control,
+.form-select {
+    background: rgba(15, 23, 42, 0.65);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 0.7rem 0.9rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(15, 23, 42, 0.85);
+
+    color: var(--text-primary);
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 0.2rem rgba(56, 189, 248, 0.12);
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+.form-label {
+    color: #cbd5e1;
+
+    font-weight: 500;
+}
+
+
+/* ---------- Select Options ---------- */
+
+.form-select option {
+    background: #111827;
+    color: var(--text-primary);
+}
+
+
+/* ---------- Primary Buttons ---------- */
+
+.btn-warning {
+    background:
+        linear-gradient(135deg,
+            #38bdf8,
+            #2dd4bf);
+
+    color: #06111f;
+
+    border: none;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 7px 20px rgba(56, 189, 248, 0.15);
+
+    transition: all 0.25s ease;
+}
+
+.btn-warning:hover {
+    background:
+        linear-gradient(135deg,
+            #7dd3fc,
+            #5eead4);
+
+    color: #06111f;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 28px rgba(56, 189, 248, 0.22);
+}
+
+
+/* ---------- View Buttons ---------- */
+
+.btn-info {
+    background: rgba(56, 189, 248, 0.12);
+
+    color: #7dd3fc;
+
+    border: 1px solid rgba(56, 189, 248, 0.3);
+
+    transition: all 0.2s ease;
+}
+
+.btn-info:hover {
+    background: rgba(56, 189, 248, 0.22);
+
+    color: #e0f2fe;
+
+    border-color: #38bdf8;
+}
+
+
+/* ---------- Delete Buttons ---------- */
+
+.btn-danger {
+    background: rgba(251, 113, 133, 0.12);
+
+    color: #fda4af;
+
+    border: 1px solid rgba(251, 113, 133, 0.3);
+
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #fb7185;
+
+    color: #ffffff;
+
+    border-color: #fb7185;
+
+    transform: translateY(-1px);
+}
+
+
+/* ---------- Dark Buttons ---------- */
+
+.btn-dark {
+    background: rgba(51, 65, 85, 0.6);
+
+    border: 1px solid var(--border);
+
+    color: var(--text-primary);
+}
+
+.btn-dark:hover {
+    background: rgba(71, 85, 105, 0.8);
+
+    border-color: rgba(148, 163, 184, 0.3);
+}
+
+
+/* ---------- Badges ---------- */
+
+.badge {
+    padding: 0.45rem 0.7rem;
+
+    border-radius: 20px;
+
+    font-weight: 500;
+}
+
+.bg-success {
+    background: rgba(52, 211, 153, 0.15) !important;
+
+    color: #6ee7b7 !important;
+
+    border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.bg-danger {
+    background: rgba(251, 113, 133, 0.15) !important;
+
+    color: #fda4af !important;
+
+    border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+
+/* ---------- Alerts ---------- */
+
+.alert-warning {
+    background:
+        linear-gradient(135deg,
+            rgba(56, 189, 248, 0.12),
+            rgba(45, 212, 191, 0.08));
+
+    color: #bae6fd;
+
+    border: 1px solid rgba(56, 189, 248, 0.2);
+
+    border-radius: 12px;
+}
+
+
+/* ---------- Checkboxes ---------- */
+
+.form-check-input {
+    background-color: rgba(15, 23, 42, 0.7);
+
+    border-color: #64748b;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-label {
+    color: #cbd5e1;
+}
+
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}

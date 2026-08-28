@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+h2 {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.table {
+  border-color: #f5c545;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.btn-warning {
+  background-color: #f5c545;
+  border-color: #f5c545;
+  color: #000000;
+}
+
+.btn-warning:hover {
+  background-color: #ffd75e;
+  border-color: #ffd75e;
+}

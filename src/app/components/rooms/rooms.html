@@ -1,0 +1,119 @@
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Rooms</h2>
+
+        <a class="btn btn-warning" routerLink="/rooms/add">
+            Add Room
+            </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-dark table-bordered table-striped align-middle text-center">
+
+            <thead class="table-warning text-dark">
+                <tr>
+                    <th>Room No.</th>
+                    <th>Type</th>
+                    <th>Price / Night</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (room of rooms; track room.roomId) {
+
+                <tr>
+
+                    <td>{{ room.roomNumber }}</td>
+
+                    <td>{{ room.roomType }}</td>
+
+                    <td>₹{{ room.pricePerNight }}</td>
+
+                    <td>{{ room.capacity }}</td>
+
+                    <td>
+                        <span class="badge" [class.bg-success]="room.status === 'AVAILABLE'"
+                            [class.bg-danger]="room.status === 'BOOKED'">
+
+                            {{ room.status }}
+
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <button class="btn btn-sm btn-info me-2" (click)="viewRoom(room)">
+                            View
+                        </button>
+
+                        <a class="btn btn-sm btn-warning me-2" [routerLink]="['/rooms/edit', room.roomId]">
+                            Edit
+                        </a>
+
+                        <button class="btn btn-sm btn-danger" (click)="deleteRoom(room)">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+        @if (selectedRoom) {
+
+        <div class="mt-4">
+
+            <app-room-details [room]="selectedRoom" (roomSelected)="receiveRoom($event)"
+                (roomsSelected)="receiveRooms($event)">
+            </app-room-details>
+
+        </div>
+
+        }
+
+        @if (selectedRooms.length > 0) {
+
+        <div class="mt-4">
+
+            <h4>Selected Rooms</h4>
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    @for (room of selectedRooms; track room.roomId) {
+
+                    <p class="mb-2">
+                        Room {{ room.roomNumber }}
+                        -
+                        {{ room.roomType }}
+                        -
+                        ₹{{ room.pricePerNight }}
+                    </p>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        }
+
+    </div>
+
+</div>

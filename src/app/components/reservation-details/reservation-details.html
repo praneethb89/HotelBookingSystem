@@ -1,0 +1,73 @@
+<div class="container py-4">
+
+  @if (reservation) {
+
+    <div class="card shadow">
+
+      <div class="card-header bg-dark text-warning">
+        <h3 class="mb-0">
+          Reservation Details
+        </h3>
+      </div>
+
+      <div class="card-body">
+
+        <p>
+          <strong>Reservation ID:</strong>
+          {{ reservation.reservationId }}
+        </p>
+
+        <p>
+          <strong>Guest:</strong>
+          {{ reservation.guest.name }}
+        </p>
+
+        <p>
+          <strong>Rooms:</strong>
+
+          @for (
+            room of reservation.rooms;
+            track room.roomId
+          ) {
+            Room {{ room.roomNumber }}
+          }
+        </p>
+
+        <p>
+          <strong>Check-In:</strong>
+          {{ reservation.checkInDate }}
+        </p>
+
+        <p>
+          <strong>Check-Out:</strong>
+          {{ reservation.checkOutDate }}
+        </p>
+
+        <p>
+          <strong>Number of Guests:</strong>
+          {{ reservation.numberOfGuests }}
+        </p>
+
+        <p>
+          <strong>Total Amount:</strong>
+          ₹{{ reservation.totalAmount }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ reservation.status }}
+        </p>
+
+        <a
+          class="btn btn-warning"
+          routerLink="/reservations">
+          Back to Reservations
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
